@@ -1,1 +1,15 @@
-""
+{
+  "lockAcquiredTime": "Tue Dec 01 2026 14:03:57 GMT+0000 (Coordinated Universal Time)",
+  "uid": "1796133837333234363",
+  "repository": {
+    "owner": "zowe",
+    "repo": "zowe-install-packaging"
+  },
+  "branch": "refs/pull/4962/merge",
+  "workflow": "PSWI zowe.yaml sync check",
+  "job": "test-pswi-zowe-yaml",
+  "actor": "codezfire",
+  "runId": 46663097975,
+  "runNumber": 3026,
+  "link": "https://github.com/zowe/zowe-install-packaging/actions/runs/46663097975"
+}
