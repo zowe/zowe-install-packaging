@@ -1,1 +1,15 @@
-""
+{
+  "lockAcquiredTime": "Fri Dec 04 2026 04:42:01 GMT+0000 (Coordinated Universal Time)",
+  "uid": "1796359321036340173",
+  "repository": {
+    "owner": "zowe",
+    "repo": "zowe-install-packaging"
+  },
+  "branch": "v3.x/staging",
+  "workflow": "Zowe Build and Packaging",
+  "job": "regular-build",
+  "actor": "zowe-robot",
+  "runId": 47265302186,
+  "runNumber": 11371,
+  "link": "https://github.com/zowe/zowe-install-packaging/actions/runs/47265302186"
+}
