@@ -373,7 +373,7 @@
       "componentGroup": "Zowe Visual Studio Code Extension",
       "entries": [{
         "repository": "zowe-explorer-vscode",
-        "tag": "cdb61fb31e122aeb5151fa052be3e253018ce399",
+        "tag": "716d47e9e5764612e511cb2d7d640c552eb93d4b",
         "destinations": ["Visual Studio Code Marketplace"]
       }]
     },
