@@ -1,15 +1,1 @@
-{
-  "lockAcquiredTime": "Tue Dec 15 2026 05:19:21 GMT+0000 (Coordinated Universal Time)",
-  "uid": "1797311961571479565",
-  "repository": {
-    "owner": "zowe",
-    "repo": "zowe-install-packaging"
-  },
-  "branch": "v3.x/staging",
-  "workflow": "Zowe CICD Integration Tests",
-  "job": "cicd-test",
-  "actor": "zowe-robot",
-  "runId": 49469742093,
-  "runNumber": 9368,
-  "link": "https://github.com/zowe/zowe-install-packaging/actions/runs/49469742093"
-}
+""
