@@ -161,7 +161,7 @@
      "componentGroup": "Zowex Native Tools",
      "entries": [{
         "repository": "zowex",
-        "tag": "v1.0.0",
+        "tag": "v1.2.2",
         "destinations": ["Zowe PAX"]
      }]
     }, {
@@ -373,7 +373,7 @@
       "componentGroup": "Zowe Visual Studio Code Extension",
       "entries": [{
         "repository": "zowe-explorer-vscode",
-        "tag": "716d47e9e5764612e511cb2d7d640c552eb93d4b",
+        "tag": "655f34feed7a6e6812d6ce3160aa180d8fde9b90",
         "destinations": ["Visual Studio Code Marketplace"]
       }]
     },
