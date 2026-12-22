@@ -1,1 +1,15 @@
-""
+{
+  "lockAcquiredTime": "Tue Dec 22 2026 11:26:13 GMT+0000 (Coordinated Universal Time)",
+  "uid": "1797938773179513288",
+  "repository": {
+    "owner": "zowe",
+    "repo": "zowe-install-packaging"
+  },
+  "branch": "1000TurquoisePogs-patch-30",
+  "workflow": "Zowe CICD Integration Tests",
+  "job": "cicd-test",
+  "actor": "zowe-robot",
+  "runId": 51045145550,
+  "runNumber": 9385,
+  "link": "https://github.com/zowe/zowe-install-packaging/actions/runs/51045145550"
+}
