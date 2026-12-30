@@ -248,13 +248,13 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   app-server:
-    enabled: true
+    enabled: false
     port: 7556
     debug: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   zss:
-    enabled: true
+    enabled: false
     port: 7557
     crossMemoryServerName: ZWESIS_STD
     agent:
@@ -263,12 +263,12 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   explorer-jes:
-    enabled: true
+    enabled: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   explorer-mvs:
-    enabled: true
+    enabled: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   explorer-uss:
-    enabled: true
+    enabled: false

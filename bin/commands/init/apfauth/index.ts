@@ -58,35 +58,13 @@ export function execute() {
   if (!zosDs.isDatasetExists(authLoadlib)) {
     common.printErrorAndExit(`ZWEL0324E: The dataset specified in 'zowe.setup.dataset.authLoadlib' does not exist.`, undefined, 324);
   }
-  let authPluginLib = ZOWE_CONFIG.zowe?.setup?.dataset?.authPluginLib;
-  if (!authPluginLib) {
-    //TODO: is there a better message?
-    common.printMessage('ZWEL0159I: zowe.setup.dataset.authPluginLib is not defined in Zowe YAML configuration file. Skipping.');
-    needUpdate = true;
-  } else {
-    if (authLoadlib == authPluginLib) {
-      // Skip APF command for the same dataset
-      authPluginLib = undefined;
-      needUpdate = true;
-    }
-  }
-  // AuthPluginLib must exist only if defined by user
-  if (authPluginLib && !zosDs.isDatasetExists(authPluginLib)) {
-    common.printErrorAndExit(`ZWEL0324E: The dataset specified in 'zowe.setup.dataset.authPluginLib' does not exist.`, undefined, 324);
-  }
+  // API ML v4 preview: ZIS is not shipped, so zowe.setup.dataset.authPluginLib is no longer APF authorized.
 
   const authSMS = zosDs.isDatasetSmsManaged(authLoadlib).smsManaged;
   let authLocation = `LOADLOC=SMS`;
   if (!authSMS) {
     needUpdate = true;
     authLocation = `LOADLOC="VOLUME=${zosDs.getDatasetVolume(authLoadlib).volume}"`;
-  }
-
-  const plugSMS = authPluginLib ? zosDs.isDatasetSmsManaged(authPluginLib).smsManaged : undefined;
-  let plugLocation = `PLUGLOC=SMS`;
-  if (plugSMS == false) {
-    needUpdate = true;
-    plugLocation = `PLUGLOC="VOLUME=${zosDs.getDatasetVolume(authPluginLib).volume}"`
   }
 
   if (!needUpdate) {
@@ -106,12 +84,7 @@ export function execute() {
       jclContent.out = jclContent.out.substring(0, jclContent.out.indexOf(BIN_UTILS) + BIN_UTILS.length + 1);
       jclContent.out = jclContent.out.concat(`LOADLIB='${authLoadlib}' &&\n`);
       jclContent.out = jclContent.out.concat(`${authLocation} &&\n`);
-      jclContent.out = jclContent.out.concat(`./opercmd.rex "SETPROG APF,ADD,DSN=$LOADLIB,$LOADLOC"${authPluginLib ? ' &&' : ''}\n`);
-      if (authPluginLib) {
-        jclContent.out = jclContent.out.concat(`PLUGLIB='${authPluginLib}' &&\n`);
-        jclContent.out = jclContent.out.concat(`${plugLocation} &&\n`);
-        jclContent.out = jclContent.out.concat(`./opercmd.rex "SETPROG APF,ADD,DSN=$PLUGLIB,$PLUGLOC"\n`);
-      }
+      jclContent.out = jclContent.out.concat(`./opercmd.rex "SETPROG APF,ADD,DSN=$LOADLIB,$LOADLOC"\n`);
       jclContent.out = jclContent.out.concat(`//*\n`);
       xplatform.storeFileUTF8(tmpfile, xplatform.AUTO_DETECT, jclContent.out);
       common.printTrace(`  * Stored:`);

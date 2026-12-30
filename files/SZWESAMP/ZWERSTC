@@ -29,8 +29,6 @@
 //RMPROC   EXEC PGM=IKJEFT01
 //SYSTSPRT DD SYSOUT=A
 //SYSTSIN  DD *,SYMBOLS=JCLONLY
-DELETE ('&PROCLIB.({zowe.setup.security.stcs.zowe})', +
-        '&PROCLIB.({zowe.setup.security.stcs.zis})', +
-        '&PROCLIB.({zowe.setup.security.stcs.aux})') +
+DELETE ('&PROCLIB.({zowe.setup.security.stcs.zowe})') +
        SCRATCH NONVSAM
 //*

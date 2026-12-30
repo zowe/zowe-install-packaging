@@ -30,11 +30,8 @@ export function execute(allowOverwrite?: boolean) {
     common.printErrorAndExit(`Error ZWEL0157E: Zowe dataset prefix (zowe.setup.dataset.prefix) is not defined in Zowe YAML configuration file.`, undefined, 157);
   }
 
-  // For V4: if components.zss.enabled = false => no need to create parmlib
-  const parmlib = ZOWE_CONFIG.zowe.setup?.dataset?.parmlib ? ZOWE_CONFIG.zowe.setup.dataset.parmlib : undefined;
-  if (!parmlib) {
-      common.printErrorAndExit(`Error ZWEL0157E: zowe.setup.dataset.parmlib is not defined in Zowe YAML configuration file.`, undefined, 157);
-  }
+  // API ML v4 preview: ZSS and ZIS are not shipped, so the ZIS parmlib (zowe.setup.dataset.parmlib) and the
+  // ZIS plugin library (zowe.setup.dataset.authPluginLib) are no longer created. Only authLoadlib (ZWELNCH) remains.
 
   // check if user passed --generate
   const forceGen = !!std.getenv('ZWE_CLI_PARAMETER_GENERATE')
@@ -53,33 +50,9 @@ export function execute(allowOverwrite?: boolean) {
   const pathTemplates = `${runtime}/files/templates`;
   const pathTemplatesMvs = `${pathTemplates}/init/mvs`
   const license = xplatform.loadFileUTF8(`${pathTemplates}/license.tjcl`, xplatform.AUTO_DETECT);
-  const sourceZWESIP = `${prefix}.SZWESAMP(ZWESIP00)`;
-  const targetZWESIP = `${parmlib}(${ZOWE_CONFIG.zowe.setup.dataset.parmlibMembers.zis})`; // parmlibMembers.zis - in defaults && regex len = 8, can't be empty or null
   let skipJcl = false;
   let mvsJcl = template.resolveString(`//ZWEMVS   JOB \${this.zowe.setup.jcl.header}\n`, ZOWE_CONFIG);
   mvsJcl += license;
-
-  let mvsJclParmlib = ''
-
-  if (!zosdataset.isDatasetExists(ZOWE_CONFIG.zowe.setup.dataset.parmlib)) {
-    mvsJclParmlib += template.resolveFile(`${pathTemplatesMvs}/parmlib.allocate.tjcl`, ZOWE_CONFIG);
-    mvsJclParmlib += template.resolveFile(`${pathTemplatesMvs}/parmlib.copy.tjcl`, ZOWE_CONFIG);
-  } else {
-    if (sourceZWESIP != targetZWESIP) {
-      if (zosdataset.isDatasetExists(targetZWESIP)) {
-        if (allowOverwrite) {
-          mvsJclParmlib += template.resolveFile(`${pathTemplatesMvs}/parmlib.delete.tjcl`, ZOWE_CONFIG);
-          mvsJclParmlib += template.resolveFile(`${pathTemplatesMvs}/parmlib.copy.tjcl`, ZOWE_CONFIG);
-          common.printMessage(`Warning ZWEL0300W: ${targetZWESIP} already exists. Members in this data set will be overwritten.`);
-        } else {
-          common.printMessage(`Warning ZWEL0301W: ${targetZWESIP} already exists and will not be overwritten. For upgrades, you must use --allow-overwrite.`);
-          skipJcl = true;
-        }
-      } else {
-        mvsJclParmlib += template.resolveFile(`${pathTemplatesMvs}/parmlib.copy.tjcl`, ZOWE_CONFIG);
-      }
-    }
-  }
 
   const szweauth = ZOWE_CONFIG.zowe.setup.dataset.prefix + '.SZWEAUTH';
   const authLoadlib = ZOWE_CONFIG.zowe.setup.dataset.authLoadlib;
@@ -102,18 +75,7 @@ export function execute(allowOverwrite?: boolean) {
     }
   }
 
-  let mvsJclAuthPluginLib = '';
-
-  const authPluginLib = ZOWE_CONFIG.zowe.setup.dataset.authPluginLib;
-  if (authPluginLib) {
-    if (authPluginLib != szweauth && authPluginLib != authLoadlib) {
-      if (!zosdataset.isDatasetExists(authPluginLib)) {
-        mvsJclAuthPluginLib += template.resolveFile(`${pathTemplatesMvs}/authpluginlib.allocate.tjcl`, ZOWE_CONFIG);
-      }
-    }
-  }
-
-  if ((mvsJclParmlib.length == 0 && mvsJclAuthLoadlib.length == 0 && mvsJclAuthPluginLib.length == 0) || skipJcl == true) {
+  if (mvsJclAuthLoadlib.length == 0 || skipJcl == true) {
     if (skipJcl == true) {
       common.printMessage(`Skipped writing to a dataset. To write, you must use --allow-overwrite.`);
     }
@@ -121,9 +83,7 @@ export function execute(allowOverwrite?: boolean) {
     std.exit(0);
   }
 
-  mvsJcl += mvsJclParmlib;
   mvsJcl += mvsJclAuthLoadlib;
-  mvsJcl += mvsJclAuthPluginLib;
 
   zosdataset.updateMember(`${jcllib}(ZWEMVS)`, mvsJcl);
 

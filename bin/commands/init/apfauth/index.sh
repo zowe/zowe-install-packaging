@@ -34,7 +34,7 @@ print_level1_message "APF authorize load libraries"
 
 ###############################
 # constants
-auth_libs="authLoadlib authPluginLib"
+auth_libs="authLoadlib"
 DRY_RUN=
 if [ -n "${ZWE_CLI_PARAMETER_DRY_RUN}" ] || [ -n "${ZWE_CLI_PARAMETER_SECURITY_DRY_RUN}" ]; then
   DRY_RUN="true"

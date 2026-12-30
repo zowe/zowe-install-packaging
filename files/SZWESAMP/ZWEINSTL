@@ -58,10 +58,5 @@ cd ../../components/launcher/bin &&
 cp zowe_launcher
    "//'$ZWE_TMP_PREFIX.SZWEAUTH(ZWELNCH)'" &&
 cd ../samplib/ &&
-cp * "//'$ZWE_TMP_PREFIX.SZWESAMP'" &&
-cd ../../zss/SAMPLIB &&
-cp ZWESASTC ZWESIP00 ZWESISCH ZWESISTC
-   "//'$ZWE_TMP_PREFIX.SZWESAMP'" &&
-cd ../LOADLIB &&
-cp * "//'$ZWE_TMP_PREFIX.SZWEAUTH'"
+cp * "//'$ZWE_TMP_PREFIX.SZWESAMP'"
 /*

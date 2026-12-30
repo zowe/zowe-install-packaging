@@ -299,14 +299,6 @@ pax -ppx -rf "${attls_test}"
 rm "${attls_test}"
 cd "${BASE_DIR}"
 
-zis_test=$(find "${ZOWE_ROOT_DIR}/files" -type f \( -name "zis-test*.pax" \) | head -n 1)
-echo "[$SCRIPT_NAME] extract zis-test $zis_test"
-cd "${ZOWE_ROOT_DIR}/bin/utils"
-pax -ppx -rf "${zis_test}"
-rm "${zis_test}"
-cd "${BASE_DIR}"
-
-
 configmgr=$(find "${ZOWE_ROOT_DIR}/files" -type f \( -name "configmgr-3*.pax" \) | head -n 1)
 echo "[$SCRIPT_NAME] extract configmgr $configmgr"
 cd "${ZOWE_ROOT_DIR}/bin/utils"
@@ -340,7 +332,7 @@ EOT
 echo "[$SCRIPT_NAME] extract components"
 mkdir -p "${BASE_DIR}/logs"
 mkdir -p "${ZOWE_ROOT_DIR}/components"
-for component in launcher zlux-core zss common-java-lib apiml explorer-jes explorer-mvs explorer-uss; do
+for component in launcher common-java-lib apiml; do
   echo "[$SCRIPT_NAME] - ${component}"
   component_file=$(find "${ZOWE_ROOT_DIR}/files" -type f \( -name "${component}*.pax" -o -name "${component}*.zip" \) | head -n 1)
   "${ZOWE_ROOT_DIR}/bin/zwe" \
@@ -354,7 +346,7 @@ done
 
 echo "[$SCRIPT_NAME] process commands.install hooks"
 # not all core components has commands.install
-for component in app-server common-java-lib; do
+for component in common-java-lib; do
   echo "[$SCRIPT_NAME] - ${component}"
   # FIXME: these environment variables are changed in v2
   ZOWE_ROOT_DIR=${ZOWE_ROOT_DIR} \

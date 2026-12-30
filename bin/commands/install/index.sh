@@ -154,25 +154,6 @@ EOF
       fi
     done
 
-    # FIXME: move these parts to zss commands.install?
-    # FIXME: ZWESIPRG is in zowe-install-packaging
-    cd "${ZWE_zowe_runtimeDirectory}/components/zss"
-    zss_samplib="ZWESASTC ZWESIP00 ZWESISTC ZWESISCH"
-    for mb in ${zss_samplib}; do
-      print_message "Copy components/zss/SAMPLIB/${mb} to ${prefix}.${ZWE_PRIVATE_DS_SZWESAMP}(${mb})"
-      copy_to_data_set "SAMPLIB/${mb}" "${prefix}.${ZWE_PRIVATE_DS_SZWESAMP}(${mb})" "" "true"
-      if [ $? -ne 0 ]; then
-        print_error_and_exit "Error ZWEL0111E: Command aborts with error." "" 111
-      fi
-    done
-    zss_loadlib="ZWESIS01 ZWESAUX ZWESISDL"
-    for mb in ${zss_loadlib}; do
-      print_message "Copy components/zss/LOADLIB/${mb} to ${prefix}.${ZWE_PRIVATE_DS_SZWEAUTH}"
-      copy_to_data_set "LOADLIB/${mb}" "${prefix}.${ZWE_PRIVATE_DS_SZWEAUTH}" "-X" "true"
-      if [ $? -ne 0 ]; then
-        print_error_and_exit "Error ZWEL0111E: Command aborts with error." "" 111
-      fi
-    done
     print_message
 
     ###############################

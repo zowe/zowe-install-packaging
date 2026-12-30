@@ -13,5 +13,5 @@
 //            DSN=${this.zowe.setup.dataset.authLoadlib}
 //SYSIN    DD *
   COPY OUTDD=OUTDD1,INDD=((INDD1,R))
-  SELECT MEMBER=(ZWELNCH,ZWESAUX,ZWESISDL,ZWESIS01)
+  SELECT MEMBER=(ZWELNCH)
 /*

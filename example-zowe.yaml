@@ -486,7 +486,7 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   app-server:
-    enabled: true
+    enabled: false
     port: 7556
     debug: false
     # we can customize any component with custom certificate
@@ -500,7 +500,7 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   zss:
-    enabled: true
+    enabled: false
     port: 7557
     crossMemoryServerName: ZWESIS_STD
     agent:
@@ -511,21 +511,21 @@ components:
   # And ensure gateway auth provider is either "saf" with z/OSMF passtickets enabled,
   # Or that the provider is set to "zosmf"
   explorer-jes:
-    enabled: true
+    enabled: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   # Requires z/OSMF APIs. Ensure z/OSMF is available,
   # And ensure gateway auth provider is either "saf" with z/OSMF passtickets enabled,
   # Or that the provider is set to "zosmf"
   explorer-mvs:
-    enabled: true
+    enabled: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   # Requires z/OSMF APIs. Ensure z/OSMF is available,
   # And ensure gateway auth provider is either "saf" with z/OSMF passtickets enabled,
   # Or that the provider is set to "zosmf"
   explorer-uss:
-    enabled: true
+    enabled: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   # Zowe Desktop Terminal Apps

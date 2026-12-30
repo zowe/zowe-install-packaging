@@ -34,10 +34,9 @@ print_level1_message "Initialize Zowe custom data sets"
 
 ###############################
 # constants
-cust_ds_list="parmlib|Zowe parameter library|dsntype(library) dsorg(po) recfm(f b) lrecl(80) unit(sysallda) space(15,15) tracks
-jcllib|Zowe JCL library|dsntype(library) dsorg(po) recfm(f b) lrecl(80) unit(sysallda) space(15,15) tracks
-authLoadlib|Zowe authorized load library|dsntype(library) dsorg(po) recfm(u) lrecl(0) blksize(32760) unit(sysallda) space(30,15) tracks
-authPluginLib|Zowe authorized plugin library|dsntype(library) dsorg(po) recfm(u) lrecl(0) blksize(32760) unit(sysallda) space(30,15) tracks"
+# API ML v4 preview: ZSS and ZIS are not shipped, so the ZIS parmlib and plugin library are not created.
+cust_ds_list="jcllib|Zowe JCL library|dsntype(library) dsorg(po) recfm(f b) lrecl(80) unit(sysallda) space(15,15) tracks
+authLoadlib|Zowe authorized load library|dsntype(library) dsorg(po) recfm(u) lrecl(0) blksize(32760) unit(sysallda) space(30,15) tracks"
 DRY_RUN=
 if [ -n "${ZWE_CLI_PARAMETER_DRY_RUN}" ] || [ -n "${ZWE_CLI_PARAMETER_SECURITY_DRY_RUN}" ]; then
   DRY_RUN="true"
@@ -99,39 +98,9 @@ if [ "${any_existence}" = "true" ] && [ "${ZWE_CLI_PARAMETER_ALLOW_OVERWRITE}" !
   print_message "Skipped writing, you must use --allow-overwrite."
 else
   ###############################
-  # copy sample lib members
-  parmlib=$(read_yaml "${ZWE_CLI_PARAMETER_CONFIG}" ".zowe.setup.dataset.parmlib")
-  parmMember=$(read_yaml "${ZWE_CLI_PARAMETER_CONFIG}" ".zowe.setup.dataset.parmlibMembers.zis")
-  if [ -z "${parmMember}" ]; then
-    parmMember='ZWESIP00'
-  fi
-  if [ "${prefix}.${ZWE_PRIVATE_DS_SZWESAMP}(ZWESIP00)" != "${parmlib}(${parmMember})" ]; then
-    print_message "Copy ${prefix}.${ZWE_PRIVATE_DS_SZWESAMP}(ZWESIP00) to ${parmlib}(${parmMember})"
-    if [ -z "${DRY_RUN}" ]; then
-      data_set_copy_to_data_set "${prefix}" "${prefix}.${ZWE_PRIVATE_DS_SZWESAMP}(ZWESIP00)" "${parmlib}(${parmMember})" "${ZWE_CLI_PARAMETER_ALLOW_OVERWRITE}"
-      if [ $? -ne 0 ]; then
-        print_error_and_exit "Error ZWEL0111E: Command aborts with error." "" 111
-      fi
-    else
-      print_message "Skipping copy operation due to --dry-run parameter."
-    fi
-  fi
-
-  ###############################
   # copy auth lib members
   authLoadlib=$(read_yaml "${ZWE_CLI_PARAMETER_CONFIG}" ".zowe.setup.dataset.authLoadlib")
   if [ -n "${authLoadlib}" ]; then
-    for mb in ZWESIS01 ZWESAUX ZWESISDL; do
-      print_message "Copy components/zss/LOADLIB/${mb} to ${authLoadlib}(${mb})"
-      if [ -z "${DRY_RUN}" ]; then
-        copy_to_data_set "${ZWE_zowe_runtimeDirectory}/components/zss/LOADLIB/${mb}" "${authLoadlib}(${mb})" "-X" "${ZWE_CLI_PARAMETER_ALLOW_OVERWRITE}"
-        if [ $? -ne 0 ]; then
-          print_error_and_exit "Error ZWEL0111E: Command aborts with error." "" 111
-        fi
-      else
-        print_message "Skipping copy operation due to --dry-run parameter."  
-      fi
-    done
     for mb in ZWELNCH; do
       print_message "Copy components/launcher/bin/zowe_launcher to ${authLoadlib}(${mb})"
       if [ -z "${DRY_RUN}" ]; then

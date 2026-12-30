@@ -182,17 +182,7 @@ rsync -rv \
 
 # move binary dependencies and prepare to extract on z/OS
 echo "[${SCRIPT_NAME}] move binary dependencies ..."
-mkdir -p "${CONTENT_DIR}/files/zlux"
 cd "${PAX_BINARY_DEPENDENCIES}"
-for zlux_dep in zlux-editor tn3270-ng2 vt-ng2 sample-react-app sample-iframe-app sample-angular-app explorer-ip; do
-  case "${zlux_dep}" in
-    sample-angular-app) target=angular-sample ;;
-    sample-react-app)   target=react-sample ;;
-    sample-iframe-app)  target=iframe-sample ;;
-    *)                  target="${zlux_dep}" ;;
-  esac
-  mv ${zlux_dep}-*.pax "${CONTENT_DIR}/files/zlux/${target}.pax"
-done
 mv *.pax.Z "${CONTENT_DIR}/files/"
 mv *.pax "${CONTENT_DIR}/files/"
 mv *.zip "${CONTENT_DIR}/files/"
