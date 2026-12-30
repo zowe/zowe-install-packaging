@@ -179,12 +179,12 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   apiml:
-    enabled: false
+    enabled: true
     debug: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   gateway:
-    enabled: true
+    enabled: false
     port: 7554
     debug: false
 
@@ -204,13 +204,13 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   zaas:
-    enabled: true
+    enabled: false
     port: 7558
     debug: false
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   api-catalog:
-    enabled: true
+    enabled: false
     port: 7552
     debug: false
     apiml:
@@ -221,7 +221,7 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   discovery:
-    enabled: true
+    enabled: false
     port: 7553
     debug: false
     apiml:
@@ -231,7 +231,7 @@ components:
 
   # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   caching-service:
-    enabled: true
+    enabled: false
     port: 7555
     debug: false
 
